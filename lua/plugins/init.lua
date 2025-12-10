@@ -229,4 +229,28 @@ return {
             {'<leader>gp', '<cmd>Gitsigns prev_hunk<cr>', desc = 'prev git changes'}
         }
     },
+    {
+        'stevearc/aerial.nvim',
+        event = "VeryLazy",
+        opts = { "lsp", "treesitter", "markdown", "man" },
+        keys = {
+            {'<leader>to', '<cmd>AerialToggle<cr>', desc = 'toggle outline sidebar'},
+            {'<leader>tn', '<cmd>AerialNavToggle<cr>', desc = 'toggle outline sidebar'},
+        },
+        dependencies = {
+            "nvim-treesitter/nvim-treesitter",
+            "nvim-tree/nvim-web-devicons"
+        },
+    },
+    {
+        "f-person/auto-dark-mode.nvim",
+        opts = {
+            set_dark_mode = function ()
+                vim.cmd [[colorscheme tokyonight-moon]]
+            end,
+            set_light_mode = function ()
+                vim.cmd [[colorscheme catppuccin-latte]]
+            end,
+        }
+    }
 }
