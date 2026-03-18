@@ -62,6 +62,8 @@ lsp_servers.lua_ls = {
 
 lsp_servers.powershell_es = {}
 
+lsp_servers.rust_analyzer = {}
+
 return {
     {
         "neovim/nvim-lspconfig",

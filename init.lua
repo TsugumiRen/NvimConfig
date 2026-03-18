@@ -30,7 +30,9 @@ vim.api.nvim_create_autocmd({ "BufEnter" }, {
 vim.g.mapleader = ' '
 
 -- set default terminal
-if vim.fn.has('win32') then
+if vim.fn.has('mac') > 0 then
+    vim.opt.shell = 'fish'
+elseif vim.fn.has('win32') > 0 then
     vim.opt.shell = 'pwsh'
     vim.opt.shellcmdflag =
     '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;'
