@@ -22,7 +22,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.keymap.set('n', '<space>wl', function()
             print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
         end, opts)
-        vim.keymap.set('n', 'grtd', vim.lsp.buf.type_definition, opts)
     end,
 })
 
