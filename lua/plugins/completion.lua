@@ -31,7 +31,7 @@ return {
                 end,
                 snippet = {},
                 completion = {
-                    completeopt = "menu,menuone,noinsert",
+                    completeopt = "menu,menuone,noselect",
                 },
                 mapping = cmp.mapping.preset.insert({
                     ["<C-n>"] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert }),
@@ -41,12 +41,12 @@ return {
                     ["<C-Space>"] = cmp.mapping.complete(),
                     ["<C-e>"] = cmp.mapping.abort(),
                     ['<CR>'] = cmp.mapping.confirm({
-                        behavior = cmp.confirmBehavior.Insert,
+                        behavior = cmp.ConfirmBehavior.Insert,
                         select = false,
                     }),
                     ['<Tab>'] = cmp.mapping(function(fallback)
                         if cmp.visible() then
-                            cmp.select_next_item({ behavior = cmp.selectBehavior.Select })
+                            cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
                         else
                             fallback()
                         end
