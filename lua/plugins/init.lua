@@ -66,11 +66,11 @@ return {
             {
                 "<leader>fe",
                 function()
-                    require("neo-tree.command").execute({ toggle = true, dir = vim.loop.cwd() })
+                    require("neo-tree.command").execute({ toggle = true, dir = vim.loop.cwd(), reveal = true})
                 end,
                 desc = "Explorer NeoTree (cwd)",
             },
-            { "<leader>e", "<leader>fe", desc = "Explorer NeoTree (cwd)", remap = true },
+            { "<leader>e", "<cmd>Neotree focus<cr>", desc = "Explorer NeoTree (cwd)"},
         },
         deactivate = function()
             vim.cmd([[Neotree close]])
@@ -94,6 +94,8 @@ return {
             window = {
                 mappings = {
                     ["<space>"] = "none",
+                    ["<cr>"] = "open",
+                    ["l"] = "open",
                 },
             },
             default_component_configs = {
@@ -104,6 +106,34 @@ return {
                     expander_highlight = "NeoTreeExpander",
                 },
             },
+        },
+    },
+    {
+        "akinsho/bufferline.nvim",
+        dependencies = "nvim-tree/nvim-web-devicons",
+        version = "*",
+        lazy = false,
+        config = function()
+            require("bufferline").setup({
+                options = {
+                    mode = "buffers", -- 显示 buffers 而不是 tabpages
+                    separator_style = "thin",
+                    always_show_bufferline = true,
+
+                    offsets = {
+                        {
+                            filetype = "neo-tree",
+                            text = "File Explorer",
+                            text_align = "center",
+                            highlight = "Directory",
+                        }
+                    },
+                },
+            })
+        end,
+        keys = {
+            {'<leader>b', '<cmd>BufferLineCycleNext<cr>', desc = 'next buffer line'},
+            {'<leader>gb', '<cmd>BufferLineCyclePrev<cr>', desc = 'prev buffer line'},
         },
     },
     {
