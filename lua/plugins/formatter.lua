@@ -4,7 +4,7 @@ return {
         event = { "BufWritePre" },
         cmd = { "ConformInfo" },
         keys = {
-            { "Q", function() require("conform").format({ async = true, lsp_format = 'fallback' }) end, mode = { "n", "v"}, desc = "Format document or selection", },
+            { "<leader>f", function() require("conform").format({ async = true, lsp_format = 'fallback' }) end, mode = { "n", "v"}, desc = "Format document or selection", },
         },
     opts = {
             formatters_by_ft = {
